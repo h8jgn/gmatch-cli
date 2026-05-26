@@ -1,0 +1,17 @@
+[package]
+name = "gmatch-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["h8jgn"]
+description = "Glob matcher with brace expansion for relative paths"
+license = "MIT"
+
+[lib]
+name = "gmatch"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gmatch"
+path = "src/main.rs"
+
+[dependencies]
