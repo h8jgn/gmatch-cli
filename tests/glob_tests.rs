@@ -41,6 +41,21 @@ fn double_star_crosses_segments() {
 }
 
 #[test]
+fn deep_star_matches_empty_segment_run() {
+    let glob = Glob::new("a/**/z").unwrap();
+    assert!(glob.is_match("a/z"));
+    assert!(glob.is_match("a/b/c/z"));
+    assert!(!glob.is_match("a/b/c/y"));
+}
+
+#[test]
+fn deep_star_alone_matches_every_path() {
+    let glob = Glob::new("**").unwrap();
+    assert!(glob.is_match("anything/at/all.txt"));
+    assert!(glob.is_match("top.txt"));
+}
+
+#[test]
 fn classes_and_questions_match_single_characters() {
     let glob = Glob::new("host[0-9]?.conf").unwrap();
     assert!(glob.is_match("host7a.conf"));
